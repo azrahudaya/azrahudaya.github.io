@@ -4,7 +4,7 @@ for(const a of Object.values(ASET)){if(a.layar)a.layar[0]='pdf/'+a.layar[0];a.hp
 for(const k of SUSUNAN.kategori.flatMap(c=>c.lain))if(ASET[k].layar&&k!=='ideal')ASET[k].layar[0]=`layar/${k}.webp`;
 for(const k of ['cerdikdm','nifas','laktasi','harmoni','rocket','tanamtani','upstairsbrand','poster','akasia','ydlight','almuntadhor','unityanime','kindra'])ASET[k].panel[0][0]=`aset/${k}.webp`;
 // Naikkan V saat isi gambar berganti tapi namanya tetap, supaya browser tidak memakai simpanan lama.
-const V='?v=12';for(const a of Object.values(ASET))[a.layar,...a.hp,...a.panel].forEach(g=>{if(g)g[0]+=V});
+const V='?v=13';for(const a of Object.values(ASET))[a.layar,...a.hp,...a.panel].forEach(g=>{if(g)g[0]+=V});
 const Q=Object.fromEntries(P.map(p=>[p.k,p])),el=(t,c,p,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;p&&p.append(e);return e};
 const img=(p,s,a='')=>{const e=el('img','',p);e.loading='lazy';e.decoding='async';e.src=s;e.alt=a;return e},akhir=p=>+p.tahun.slice(-4);
 const lum=h=>[1,3,5].map(i=>{const c=parseInt(h.substr(i,2),16)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4}).reduce((t,c,i)=>t+c*[.2126,.7152,.0722][i],0),tinta=h=>1.05/(lum(h)+.05)>=4.5?'#fff':'#111318';

@@ -1,5 +1,5 @@
 // Menyusun halaman dengan urutan dan isi yang sama seperti PDF. Gerakannya didaftarkan ke GERAK dan dijalankan gerak.js.
-const MAIN = document.getElementById('main'), HAL = [], GERAK = new Map(), PDF = 'pdf/Azra-Hudaya-Portfolio.pdf?v=12';
+const MAIN = document.getElementById('main'), HAL = [], GERAK = new Map(), PDF = 'pdf/Azra-Hudaya-Portfolio.pdf?v=13';
 const semua = SUSUNAN.kategori.flatMap(c => [...c.utama, ...c.lain].map(k => Object.assign(Q[k], { c })));
 const slug = t => t.toLowerCase().replace(/[^a-z]+/g, '-');
 
