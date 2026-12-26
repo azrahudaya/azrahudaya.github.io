@@ -1,556 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Azra Hudaya</title>
-  <meta name="description" content="Links to Azra Hudaya's portfolio, projects, and contact.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #F5F5F5;
-      --fg: #181818;
-      --mute: #666666;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azra Hudaya</title>
+<meta name="description" content="Links to Azra Hudaya's portfolio, projects, and contact.">
+<link rel="preload" href="assets/font/FunnelDisplay.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:FD;src:url(assets/font/FunnelDisplay.woff2);font-weight:300 800;font-display:swap}
+@font-face{font-family:FS;src:url(assets/font/FunnelSans.woff2);font-weight:300 800;font-display:swap}
+:root{--pad:20px;--garis:#d3d6dc;--redup:#50555f;--ink:#111318}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.5 FS,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;max-width:620px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:FD,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
 
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+.kepala{padding:clamp(36px,8svh,72px) var(--pad) 0}
+h1{font-size:min(22vw,144px,16svh);line-height:.96;letter-spacing:-.04em}
+.kepala p{margin-top:14px;font-size:clamp(18px,3.4vw,22px)}
 
-    body {
-      background: #fff;
-      color: var(--fg);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 400;
-      min-height: 100svh;
-      -webkit-font-smoothing: antialiased;
-    }
+.tautan{display:grid;gap:10px;padding:32px var(--pad) 0}
+.tautan a{display:grid;grid-template-columns:26px 1fr;gap:1px 14px;align-content:center;align-items:center;min-height:64px;padding:8px 18px;border-radius:6px;background:var(--w);color:var(--t);transition:background .15s}
+.tautan a:hover,.tautan a:active{background:var(--h)}
+.tautan svg{grid-row:span 2;width:26px;height:26px}
+.tautan b{font:600 19px/1.2 FD,sans-serif;white-space:nowrap}
+.tautan span{font-size:14px;line-height:1.3}
+.tautan a:first-child{min-height:88px}
+.tautan a:first-child b{font-size:28px;letter-spacing:-.01em}.tautan a:first-child span{font-size:16px}
 
-    a { text-decoration: none; color: inherit; }
+.dinding{padding:56px var(--pad) 0}
+form{display:grid;grid-template-columns:1fr auto;gap:12px}
+label{grid-column:1/-1;display:block;font-weight:600;font-size:15px}
+input,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;font:400 17px/1.4 FS,sans-serif;color:var(--ink);background:#fff;border:1px solid #7b808b;border-radius:6px;resize:none}
+input:focus,textarea:focus{outline:3px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+button{grid-column:2;min-height:48px;padding:0 26px;font:600 17px/1 FD,sans-serif;color:#fff;background:var(--ink);border:0;border-radius:6px;cursor:pointer}
+button:hover{background:#343841}
+button:disabled{background:#5c616b;cursor:default}
+.status{align-self:center;font-size:15px;color:#b3141d}
+.pesan{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin-top:24px}
+.pesan>div{display:grid;gap:12px;min-width:0}
+.kartu{border-radius:6px;padding:16px;background:var(--w);color:var(--t);overflow-wrap:anywhere}
+.kartu p{font:600 clamp(20px,3.6vw,24px)/1.18 FD,sans-serif;letter-spacing:-.01em;white-space:pre-wrap}
+.kartu p.pj{font:400 17px/1.45 FS,sans-serif;letter-spacing:0}
+.kartu footer{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 10px;align-items:center;margin-top:28px;font-size:14px;line-height:1.3}
+.kartu img{grid-row:span 2;width:32px;height:32px;border-radius:50%}
+.kartu b{font-weight:600}
+.kosong{grid-column:1/-1;color:var(--redup)}
+.kaki{padding:48px var(--pad) 32px;font-size:15px;color:var(--redup)}
 
-    .bg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 100svh;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.25;
-      background: #fff url('assets/bg.webp') center top / cover no-repeat;
-    }
-
-    .bg::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(255,255,255,0) 0%,
-        rgba(255,255,255,0) 28%,
-        rgba(255,255,255,0.55) 58%,
-        rgba(255,255,255,0.92) 80%,
-        #fff 94%
-      );
-    }
-
-    main {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-      padding: 9vh 20px 5vh;
-    }
-
-    .head { margin-bottom: 2.4rem; }
-
-    .head h1 {
-      font-weight: 500;
-      font-size: clamp(2.3rem, 8vw, 3rem);
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-    }
-
-    .head__role {
-      margin-top: 0.5rem;
-      color: var(--fg);
-      font-size: 0.95rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-    }
-
-    .head__desc {
-      margin-top: 0.2rem;
-      color: var(--mute);
-      font-size: 0.88rem;
-      letter-spacing: 0.01em;
-    }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .head h1, .head__role, .head__desc { animation: rise 0.5s ease both; }
-    .head__role { animation-delay: 0.08s; }
-    .head__desc { animation-delay: 0.14s; }
-
-    .links { display: flex; flex-direction: column; gap: 10px; }
-
-    .link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 14px;
-      border-radius: 3px;
-      border: 1px solid transparent;
-      transition: background 0.14s ease, border-color 0.14s ease;
-      animation: rise 0.45s ease both;
-    }
-
-    .link:nth-child(1) { animation-delay: 0.12s; }
-    .link:nth-child(2) { animation-delay: 0.17s; }
-    .link:nth-child(3) { animation-delay: 0.22s; }
-    .link:nth-child(4) { animation-delay: 0.27s; }
-    .link:nth-child(5) { animation-delay: 0.32s; }
-
-    .link__icon {
-      flex-shrink: 0;
-      width: 22px;
-      height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .link__icon svg { width: 18px; height: 18px; }
-
-    .link__body {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .link__label { font-weight: 600; font-size: 0.9rem; line-height: 1.25; color: #fff; }
-    .link__sub   { font-size: 0.75rem; line-height: 1.3; color: rgba(255,255,255,0.85); }
-
-    .link--violet { background: #6d28d9; border-color: #5b21b6; box-shadow: rgba(255,255,255,0.28) 0 1px 0 0 inset; }
-    .link--black  { background: #000;     border-color: #000;     box-shadow: rgba(255,255,255,0.28) 0 1px 0 0 inset; }
-    .link--blue   { background: #0967C2;  border-color: #0059b3;  box-shadow: rgba(255,255,255,0.28) 0 1px 0 0 inset; }
-    .link--gray   { background: #6b7280;  border-color: #4b5563;  box-shadow: rgba(255,255,255,0.28) 0 1px 0 0 inset; }
-    .link--teal   { background: #0f766e;  border-color: #115e59;  box-shadow: rgba(255,255,255,0.28) 0 1px 0 0 inset; }
-
-    @media (hover: hover) {
-      .link--violet:hover { background: #5b21b6; border-color: #5b21b6; }
-      .link--black:hover  { background: #24292e; border-color: #24292e; }
-      .link--blue:hover   { background: #0861b0; border-color: #0861b0; }
-      .link--gray:hover   { background: #4b5563; border-color: #4b5563; }
-      .link--teal:hover   { background: #115e59; border-color: #115e59; }
-    }
-
-    .link--violet:active { background: #4c1d95; border-color: #4c1d95; }
-    .link--black:active  { background: #1a1a1a; }
-    .link--blue:active   { background: #0059b3; border-color: #0059b3; }
-    .link--gray:active   { background: #374151; border-color: #374151; }
-    .link--teal:active   { background: #134e4a; border-color: #134e4a; }
-
-    .link:focus-visible { outline: 2px solid #181818; outline-offset: 2px; }
-
-    .wall { margin-top: 2.8rem; }
-
-    .wall__box {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border: 1px dashed #c9c9c9;
-      border-radius: 6px;
-      padding: 14px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: transparent;
-      scrollbar-width: thin;
-      scrollbar-color: #c9c9c9 transparent;
-    }
-
-    .wall__box::-webkit-scrollbar { width: 8px; }
-    .wall__box::-webkit-scrollbar-track { background: transparent; }
-    .wall__box::-webkit-scrollbar-thumb { background: #c9c9c9; border-radius: 4px; }
-    .wall__box::-webkit-scrollbar-thumb:hover { background: #a9a9a9; }
-
-    .wall__card {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      background: #fff;
-      border: 1px solid #e5e5e5;
-      border-radius: 6px;
-      padding: 10px 12px;
-    }
-
-    .wall__avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      overflow: hidden;
-      background: #e5e5e5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .wall__avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .wall__text {
-      font-size: 0.85rem;
-      line-height: 1.45;
-      color: var(--fg);
-      white-space: pre-wrap;
-      word-break: break-word;
-      min-width: 0;
-    }
-
-    .wall__body {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .wall__meta {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .wall__name {
-      font-weight: 600;
-      font-size: 0.78rem;
-      color: var(--fg);
-    }
-
-    .wall__time {
-      color: var(--mute);
-      font-size: 0.68rem;
-      flex-shrink: 0;
-    }
-
-    .wall__empty {
-      font-size: 0.8rem;
-      color: var(--mute);
-      text-align: center;
-      margin: auto 0;
-    }
-
-    .wall__input { display: flex; gap: 8px; margin-top: 12px; }
-
-    .wall__input textarea {
-      flex: 1;
-      resize: none;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      line-height: 1.4;
-      color: var(--fg);
-      background: #fff;
-      border: 1px solid #e0e0e0;
-      border-radius: 4px;
-    }
-
-    .wall__input textarea:focus { outline: none; border-color: #181818; }
-
-    .wall__input input {
-      flex: 1;
-      padding: 9px 12px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      color: var(--fg);
-      background: #fff;
-      border: 1px solid #e0e0e0;
-      border-radius: 4px;
-    }
-
-    .wall__input input:focus { outline: none; border-color: #181818; }
-
-    .wall__send {
-      flex-shrink: 0;
-      align-self: center;
-      padding: 7px 14px;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.78rem;
-      background: var(--fg);
-      color: #fff;
-      border: 1px solid var(--fg);
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    .wall__send:hover { background: #333; }
-    .wall__send:focus-visible { outline: 2px solid #181818; outline-offset: 2px; }
-
-    .wall__status { margin-top: 8px; font-size: 0.76rem; color: #b91c1c; min-height: 1em; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .head h1, .head__role, .head__desc, .link { animation: none; }
-    }
-
-    footer {
-      position: relative;
-      z-index: 1;
-      max-width: 440px;
-      margin: 3rem auto 0;
-      width: 100%;
-      padding: 0 20px 4vh;
-      color: var(--mute);
-      font-size: 0.72rem;
-      letter-spacing: 0.03em;
-    }
-  </style>
+@media (prefers-reduced-motion:no-preference){
+ .kepala,.tautan{animation:muncul .6s ease-out both}
+ .kartu.baru{animation:naik .5s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes muncul{from{opacity:0}}
+@keyframes naik{from{opacity:0;transform:translateY(40px)}}
+</style>
 </head>
 <body>
-  <div class="bg" aria-hidden="true"></div>
-  <main>
-    <header class="head">
-      <h1>Azra Hudaya</h1>
-      <p class="head__role">it consultant (larp)</p>
-    </header>
+<main>
+ <header class="kepala">
+  <h1>Azra<br>Hudaya</h1>
+  <p>it consultant (larp)</p>
+ </header>
 
-    <nav class="links" aria-label="Links">
+ <nav class="tautan" aria-label="Links">
+  <a href="/portfolio/" style="--w:#7c3aed;--h:#6428cf;--t:#fff"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M2.5 12.5h19"/></svg><b>Portfolio</b><span>selected work</span></a>
+  <a href="https://github.com/azrahudaya" target="_blank" rel="noopener noreferrer" style="--w:#111318;--h:#343841;--t:#fff"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><b>GitHub</b><span>code &amp; side projects</span></a>
+  <a href="https://www.linkedin.com/in/azrahudaya" target="_blank" rel="noopener noreferrer" style="--w:#0a66c2;--h:#08519b;--t:#fff"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg><b>LinkedIn</b><span>connect with me</span></a>
+  <a href="https://www.behance.net/azrahudaya" target="_blank" rel="noopener noreferrer" style="--w:#0a7592;--h:#085d75;--t:#fff"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg><b>Behance</b><span>design work</span></a>
+  <a href="https://github.com/azrahudaya/klik-component" target="_blank" rel="noopener noreferrer" style="--w:#ffc72e;--h:#f2b300;--t:#111318"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><b>Klik Component</b><span>Tailwind component library</span></a>
+  <a href="mailto:mail@ajra.tech" style="--w:#08824a;--h:#066a3c;--t:#fff"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg><b>Email</b><span>mail@ajra.tech</span></a>
+ </nav>
 
-      <a class="link link--violet" href="/porto/">
-        <span class="link__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2.5" y="7" width="19" height="13" rx="2.5"/>
-            <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
-            <path d="M2.5 12.5h19"/>
-          </svg>
-        </span>
-        <span class="link__body">
-          <span class="link__label">Portfolio</span>
-          <span class="link__sub">selected work</span>
-        </span>
-      </a>
+ <section class="dinding" lang="id" aria-label="Pesan anonim">
+  <form id="form">
+   <label>Nama (opsional)<input id="nama" maxlength="50" autocomplete="off"></label>
+   <label>Pesan<textarea id="isi" rows="2" maxlength="500" required></textarea></label>
+   <p class="status" id="status" role="status"></p>
+   <button id="kirim">Kirim</button>
+  </form>
+  <div class="pesan" id="pesan"></div>
+ </section>
+</main>
+<footer class="kaki">&copy; 2026 Azra Hudaya</footer>
 
-      <a class="link link--black" href="https://github.com/azrahudaya" target="_blank" rel="noopener noreferrer">
-        <span class="link__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="#fff">
-            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-          </svg>
-        </span>
-        <span class="link__body">
-          <span class="link__label">GitHub</span>
-          <span class="link__sub">code &amp; side projects</span>
-        </span>
-      </a>
+<script>
+const API = 'https://wall.ajra.tech';
+const $ = id => document.getElementById(id);
+const WARNA = [['#22304a', '#fff'], ['#c3cfdd', '#111318'], ['#4f6480', '#fff'], ['#a3b4c8', '#111318'], ['#374a66', '#fff']];
+const buat = (t, par, s) => { const e = document.createElement(t); if (s != null) e.textContent = s; par.append(e); return e };
 
-      <a class="link link--blue" href="https://www.linkedin.com/in/azrahudaya" target="_blank" rel="noopener noreferrer">
-        <span class="link__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="#fff">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
-          </svg>
-        </span>
-        <span class="link__body">
-          <span class="link__label">LinkedIn</span>
-          <span class="link__sub">connect with me</span>
-        </span>
-      </a>
+function lalu(ts) {
+  const m = Math.floor((Date.now() - ts) / 60000);
+  if (m < 1) return 'baru saja';
+  if (m < 60) return m + ' mnt lalu';
+  if (m < 1440) return Math.floor(m / 60) + ' jam lalu';
+  return Math.floor(m / 1440) + ' hari lalu';
+}
+// Kartu berikutnya masuk ke lajur yang lebih pendek. Warna dihitung dari pesan terlama, jadi tidak berganti saat ada pesan baru.
+function tampil(daftar) {
+  const w = $('pesan');
+  w.replaceChildren();
+  if (!daftar.length) { buat('p', w, 'Belum ada pesan. Jadi yang pertama.').className = 'kosong'; return }
+  const lajur = [buat('div', w), buat('div', w)];
+  daftar.forEach((m, i) => {
+    const k = buat('article', lajur[1].offsetHeight < lajur[0].offsetHeight ? lajur[1] : lajur[0]), [a, b] = WARNA[(daftar.length - 1 - i) % WARNA.length];
+    k.className = 'kartu';
+    k.style.setProperty('--w', a);
+    k.style.setProperty('--t', b);
+    buat('p', k, m.text).className = m.text.length > 90 ? 'pj' : '';
+    const f = buat('footer', k), g = buat('img', f);
+    g.alt = '';
+    g.src = 'avatars/' + m.avatar;
+    buat('b', f, m.name || 'anonim');
+    buat('span', f, m.ts ? lalu(m.ts) : '');
+  });
+  pantau();
+}
+let amati;
+function pantau() {
+  if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  if (amati) amati.disconnect();
+  amati = new IntersectionObserver(q => q.forEach(e => { if (e.isIntersecting) { e.target.classList.add('baru'); amati.unobserve(e.target) } }));
+  document.querySelectorAll('.kartu').forEach(k => amati.observe(k));
+}
+async function muat() {
+  try {
+    const r = await fetch(API + '/messages');
+    if (!r.ok) throw 0;
+    tampil(await r.json());
+  } catch { $('pesan').replaceChildren(); buat('p', $('pesan'), 'Pesan gagal dimuat. Coba muat ulang halaman.').className = 'kosong' }
+}
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = $('isi').value.trim(), s = $('status');
+  s.textContent = '';
+  if (!text) return;
+  $('kirim').disabled = true;
+  try {
+    const r = await fetch(API + '/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: $('nama').value.trim(), text }) }), d = await r.json();
+    if (r.ok) { $('form').reset(); await muat() } else s.textContent = d.error || 'Pesan gagal dikirim.';
+  } catch { s.textContent = 'Pesan gagal dikirim. Periksa koneksimu.' }
+  $('kirim').disabled = false;
+});
+$('nama').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('isi').focus() } });
+$('isi').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit() } });
+// Keyboard HP baru muncul sesudah fokus, jadi tunggu sebentar lalu gulir supaya kolomnya tidak tertutup.
+['nama', 'isi'].forEach(id => $(id).addEventListener('focus', e => setTimeout(() => {
+  const v = window.visualViewport, lebih = v ? e.target.getBoundingClientRect().bottom - v.height + 16 : 0;
+  if (lebih > 0) scrollBy({ top: lebih, behavior: 'smooth' });
+}, 300)));
 
-      <a class="link link--gray" href="https://github.com/azrahudaya/klik-component" target="_blank" rel="noopener noreferrer">
-        <span class="link__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
-            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
-            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
-            <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
-          </svg>
-        </span>
-        <span class="link__body">
-          <span class="link__label">Klik Component</span>
-          <span class="link__sub">Tailwind component library</span>
-        </span>
-      </a>
-
-      <a class="link link--teal" href="mailto:mail@ajra.tech">
-        <span class="link__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
-            <path d="M3 7l9 6 9-6"/>
-          </svg>
-        </span>
-        <span class="link__body">
-          <span class="link__label">Email</span>
-          <span class="link__sub">mail@ajra.tech</span>
-        </span>
-      </a>
-
-    </nav>
-
-    <section class="wall" aria-label="Pesan anonim">
-      <div class="wall__box" id="wallBox"></div>
-      <div class="wall__input">
-        <input id="wallName" type="text" maxlength="50" placeholder="nama (opsional)" aria-label="nama">
-      </div>
-      <div class="wall__input">
-        <textarea id="wallMsg" rows="2" placeholder="tulis pesan..." aria-label="tulis pesan anonim"></textarea>
-        <button class="wall__send" id="wallSend" type="button">kirim</button>
-      </div>
-      <div class="wall__status" id="wallStatus" role="status"></div>
-    </section>
-  </main>
-
-  <footer>&copy; 2026 Azra Hudaya</footer>
-
-  <script>
-    var API = 'https://wall.ajra.tech';
-
-    function timeAgo(ts) {
-      var s = Math.floor((Date.now() - ts) / 1000);
-      if (s < 60) return 'baru saja';
-      var m = Math.floor(s / 60);
-      if (m < 60) return m + ' mnt lalu';
-      var h = Math.floor(m / 60);
-      if (h < 24) return h + ' jam lalu';
-      return Math.floor(h / 24) + ' hari lalu';
-    }
-
-    var wallBox = document.getElementById('wallBox');
-    var wallMsg = document.getElementById('wallMsg');
-    var wallName = document.getElementById('wallName');
-    var wallSend = document.getElementById('wallSend');
-    var wallStatus = document.getElementById('wallStatus');
-
-    function renderWall(list) {
-      wallBox.innerHTML = '';
-      if (!list || !list.length) {
-        var empty = document.createElement('div');
-        empty.className = 'wall__empty';
-        empty.textContent = 'belum ada pesan. jadi yang pertama.';
-        wallBox.appendChild(empty);
-        return;
-      }
-      list.forEach(function (m) {
-        var card = document.createElement('div');
-        card.className = 'wall__card';
-        var av = document.createElement('span');
-        av.className = 'wall__avatar';
-        var img = document.createElement('img');
-        img.src = 'avatars/' + m.avatar;
-        img.alt = '';
-        img.loading = 'lazy';
-        img.onerror = function () {
-          av.style.background = '#ccc';
-          av.textContent = '?';
-        };
-        av.appendChild(img);
-
-        var body = document.createElement('div');
-        body.className = 'wall__body';
-
-        var meta = document.createElement('div');
-        meta.className = 'wall__meta';
-        var nm = document.createElement('span');
-        nm.className = 'wall__name';
-        nm.textContent = m.name || 'anonim';
-        var tm = document.createElement('span');
-        tm.className = 'wall__time';
-        tm.textContent = m.ts ? timeAgo(m.ts) : '';
-        meta.appendChild(nm);
-        meta.appendChild(tm);
-
-        var txt = document.createElement('span');
-        txt.className = 'wall__text';
-        txt.textContent = m.text;
-
-        body.appendChild(meta);
-        body.appendChild(txt);
-        card.appendChild(av);
-        card.appendChild(body);
-        wallBox.appendChild(card);
-      });
-    }
-
-    function loadMessages() {
-      fetch(API + '/messages')
-        .then(function (r) { return r.json(); })
-        .then(renderWall)
-        .catch(function () { renderWall([]); });
-    }
-
-    wallSend.addEventListener('click', function () {
-      var text = wallMsg.value.trim();
-      if (!text) return;
-      var name = wallName.value.trim();
-      wallStatus.textContent = '';
-      wallSend.disabled = true;
-      fetch(API + '/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name, text: text })
-      })
-        .then(function (r) {
-          return r.json().then(function (data) { return { ok: r.ok, data: data }; });
-        })
-        .then(function (res) {
-          if (!res.ok) {
-            wallStatus.textContent = res.data.error || 'gagal kirim';
-            wallSend.disabled = false;
-            return;
-          }
-          wallMsg.value = '';
-          wallName.value = '';
-          wallSend.disabled = false;
-          loadMessages();
-        })
-        .catch(function () {
-          wallStatus.textContent = 'gagal kirim';
-          wallSend.disabled = false;
-        });
-    });
-
-    wallName.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); wallMsg.focus(); }
-    });
-
-    wallMsg.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        wallSend.click();
-      }
-    });
-
-    // Jaga input + tombol kirim tetap terlihat di atas keyboard HP.
-    // Keyboard HP baru muncul sesudah focus, jadi tunggu sebentar dulu.
-    function reveal(el) {
-      setTimeout(function () {
-        var vv = window.visualViewport;
-        var slack = 16;
-        if (vv && vv.height) {
-          var rect = el.getBoundingClientRect();
-          if (rect.bottom > vv.height - slack) {
-            window.scrollBy({ top: rect.bottom - vv.height + slack, behavior: 'smooth' });
-          }
-        } else {
-          el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        }
-      }, 300);
-    }
-
-    wallName.addEventListener('focus', function () { reveal(wallName); });
-    wallMsg.addEventListener('focus', function () { reveal(wallMsg); });
-
-    loadMessages();
-  </script>
+muat();
+</script>
 </body>
 </html>

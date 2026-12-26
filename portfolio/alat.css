@@ -1,0 +1,27 @@
+/* Bingkai alat, bayangan, dan ornamen. Sama dengan pdf/index.html. */
+/* Bingkai alat, semuanya digambar vektor. */
+.mon{position:absolute;background:#15161a;padding:calc(var(--w)*.0105);border-radius:calc(var(--w)*.02);width:var(--w)}
+.mon>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 0;border-radius:calc(var(--w)*.011)}
+.mon.c{border-radius:calc(var(--w)*.026) calc(var(--w)*.026) 0 0;padding-bottom:calc(var(--w)*.02)}
+.mon i{position:absolute;left:50%;transform:translateX(-50%)}
+.mon .bd{top:100%;width:117%;height:calc(var(--w)*.026);background:linear-gradient(#eceef0,#a9acb3);border-radius:2px 2px calc(var(--w)*.02) calc(var(--w)*.02)}
+.mon .lh{top:100%;width:17%;height:calc(var(--w)*.07);background:linear-gradient(#8d9097,#cfd1d6)}
+.mon .kk{top:calc(100% + var(--w)*.07);width:31%;height:calc(var(--w)*.012);background:#dfe1e5;border-radius:3px 3px 1px 1px}
+/* HP: layar 19,5:9, bingkai tipis, sudut besar, Dynamic Island. Jam dan ikon hanya untuk tangkapan yang belum punya status bar. */
+.hp{position:absolute;width:var(--w);background:#0b0c0e;padding:calc(var(--w)*.03);border-radius:calc(var(--w)*.17);box-shadow:inset 0 0 0 calc(var(--w)*.009) #83868d,inset 0 0 0 calc(var(--w)*.013) #2c2e33}
+.hp::before,.hp::after{content:'';position:absolute;width:calc(var(--w)*.012);background:#5d6067;border-radius:2px}
+.hp::before{left:calc(var(--w)*-.01);top:24%;height:16%}.hp::after{right:calc(var(--w)*-.01);top:28%;height:11%}
+.hp img{display:block;width:100%;aspect-ratio:.46;border-radius:calc(var(--w)*.14)}
+.hp .di{position:absolute;left:50%;top:calc(var(--w)*.062);width:27%;height:calc(var(--w)*.076);transform:translateX(-50%);border-radius:99px;background:#000}
+.hp .st{position:absolute;left:12.500%;right:10.500%;top:calc(var(--w)*.062);height:calc(var(--w)*.076);display:flex;justify-content:space-between;align-items:center;font:600 calc(var(--w)*.05)/1 FS;color:var(--i)}
+.hp .st svg{height:calc(var(--w)*.036);width:auto;fill:currentColor}
+.hp .hm{position:absolute;left:50%;bottom:calc(var(--w)*.05);width:34%;height:calc(var(--w)*.012);transform:translateX(-50%);border-radius:9px;background:var(--b)}
+.pn{position:absolute;overflow:hidden;border-radius:10px;background:#fff}
+.pn img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--op,50%) 0}
+/* Bayangan halus dua lapis: satu rapat di bawah alat, satu lebar dan lembut. */
+.by{position:absolute;border-radius:var(--r,16px);box-shadow:0 calc(var(--l)*.012) calc(var(--l)*.028) color-mix(in srgb,var(--s,#000) 34%,transparent),0 calc(var(--l)*.05) calc(var(--l)*.1) color-mix(in srgb,var(--s,#000) 58%,transparent)}
+.seni{position:absolute;overflow:hidden;background:linear-gradient(var(--w1),var(--w2))}
+.mr{position:absolute;inset:0}
+.ub{position:absolute;left:0;top:0}
+.ub .ut{fill:#000;fill-opacity:.085}.ub .ua{fill:#ffc72e}
+.ub.hangat .ut{fill:#e85a00;fill-opacity:.2}.ub.hangat .ua{fill:#fff}
